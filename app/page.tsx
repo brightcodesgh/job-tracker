@@ -1,68 +1,221 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  LayoutDashboard,
+  Bell,
+  SearchCheck,
+  BarChart3,
+  CalendarCheck,
+} from "lucide-react";
+import Link from "next/link";
+import ImageTabs from "@/components/ui/imagetabs";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="flex min-h-screen flex-col bg-white ">
+      <main className="flex-1">
+        {/* Hero Section*/}
+        <section className="container mx-auto px-4 py-32">
+          <div className="text-4xl text-zinc-900 font-bold text-center">
+            <div className="mx-auto max-w-4xl text-center">
+              <h1 className="text-6xl font-bold mb-6 ">
+                A better way to track your job applications
+              </h1>
+
+              <p className="text-lg21 text-gray-400 mb-10">
+                Capture and manage all your job applications in one place.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center gap-4">
+              <Link href="/sign-up">
+                <Button className="px-4 py-6 text-lg bg-blue-700 font-semibold">
+                  Start for free <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+              </Link>
+
+              <p className="text-sm text-gray-500 mt-2">
+                Free forever. No credit card required.
+              </p>
+            </div>
+          </div>
+        </section>
+        {/*Hero Image Section*/}
+        <ImageTabs />
+
+        {/* Feature Section */}
+        <section className="border-t bg-gray-50/50 py-24">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-6xl">
+              {/* Section heading */}
+              <div className="mx-auto mb-16 max-w-2xl text-center">
+                <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-blue-600">
+                  Everything you need
+                </p>
+
+                <h2 className="text-4xl font-bold tracking-tight text-zinc-900">
+                  Take control of your job search
+                </h2>
+
+                <p className="mt-4 text-lg text-gray-500">
+                  Stop managing applications across spreadsheets and scattered
+                  notes. Keep everything organized in one simple workspace.
+                </p>
+              </div>
+
+              {/* Features */}
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {/* Feature 1 */}
+                <div className="
+                  group rounded-2xl border bg-white 
+                  p-7 shadow-sm transition-all hover:-translate-y-1 
+                  hover:shadow-lg"
+                >
+                  <div className="
+                    mb-5 flex h-12 w-12 items-center justify-center 
+                    rounded-xl bg-blue-50 text-blue-600 
+                    transition-colors group-hover:bg-blue-600 
+                    group-hover:text-white"
+                  >
+                    <BriefcaseBusiness className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-900">
+                    Track every application
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-gray-500">
+                    Keep all your job applications in one place with company
+                    names, positions, links, deadlines, and application status.
+                  </p>
+                </div>
+
+                {/* Feature 2 */}
+                <div className="
+                  group rounded-2xl border bg-white p-7 
+                  shadow-sm transition-all hover:-translate-y-1 
+                  hover:shadow-lg"
+                >
+                  <div className="
+                    mb-5 flex h-12 w-12 items-center justify-center 
+                    rounded-xl bg-blue-50 text-blue-600 
+                    transition-colors group-hover:bg-blue-600 
+                    group-hover:text-white"
+                  >
+                    <LayoutDashboard className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-900">
+                    Organize your job search
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-gray-500">
+                    See exactly where every application stands and move
+                    opportunities through your hiring pipeline with ease.
+                  </p>
+                </div>
+
+                {/* Feature 3 */}
+                <div className="
+                  group rounded-2xl border bg-white p-7 
+                  shadow-sm transition-all hover:-translate-y-1 
+                  hover:shadow-lg"
+                >
+                  <div className="
+                    mb-5 flex h-12 w-12 items-center justify-center 
+                    rounded-xl bg-blue-50 text-blue-600 
+                    transition-colors group-hover:bg-blue-600 
+                    group-hover:text-white"
+                  >
+                    <Bell className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-900">
+                    Never miss a follow-up
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-gray-500">
+                    Keep track of interviews, follow-ups, deadlines, and
+                    important dates so you always know what needs your
+                    attention.
+                  </p>
+                </div>
+
+                {/* Feature 4 */}
+                <div className="
+                  group rounded-2xl border bg-white p-7 shadow-sm 
+                  transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div className="
+                    mb-5 flex h-12 w-12 items-center justify-center 
+                    rounded-xl bg-blue-50 text-blue-600 transition-colors 
+                    group-hover:bg-blue-600 group-hover:text-white"
+                  >
+                    <SearchCheck className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-900">
+                    Find opportunities faster
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-gray-500">
+                    Quickly search and filter your applications to find exactly
+                    what you are looking for without digging through
+                    spreadsheets.
+                  </p>
+                </div>
+
+                {/* Feature 5 */}
+                <div className="
+                  group rounded-2xl border bg-white p-7 
+                  shadow-sm transition-all hover:-translate-y-1 
+                  hover:shadow-lg"
+                >
+                  <div className="
+                    mb-5 flex h-12 w-12 items-center justify-center 
+                    rounded-xl bg-blue-50 text-blue-600 transition-colors 
+                    group-hover:bg-blue-600 group-hover:text-white"
+                  >
+                    <BarChart3 className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-900">
+                    Understand your progress
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-gray-500">
+                    See how many applications you have submitted, interviews
+                    you have landed, and where you can improve your job search.
+                  </p>
+                </div>
+
+                {/* Feature 6 */}
+                <div className="
+                  group rounded-2xl border bg-white p-7 shadow-sm 
+                  transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div className="
+                    mb-5 flex h-12 w-12 items-center justify-center rounded-xl 
+                    bg-blue-50 text-blue-600 transition-colors 
+                    group-hover:bg-blue-600 group-hover:text-white"
+                  >
+                    <CalendarCheck className="h-6 w-6" />
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-zinc-900">
+                    Stay on schedule
+                  </h3>
+
+                  <p className="mt-3 leading-7 text-gray-500">
+                    Keep interviews, application deadlines, and follow-up tasks
+                    organized so nothing important slips through the cracks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
